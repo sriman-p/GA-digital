@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P. Sriman Reddy - Digital Content Coordinator Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Optimized Custom Cursor System */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--black);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--black);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+            will-change: transform;
+            transition: transform 0.15s ease-out, opacity 0.2s ease;
+        }
+
+        .cursor-text {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--black);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -100%);
+            opacity: 0;
+            white-space: nowrap;
+            border-radius: 4px;
+            will-change: transform, opacity;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .cursor.hover {
+            transform: translate(-50%, -50%) scale(2.5);
+            background: var(--black);
+        }
+
+        .cursor.hover::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid var(--white);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .cursor-outline.hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 0.8;
+            border-width: 3px;
+        }
+
+        .cursor-text.visible {
+            opacity: 1;
+        }
+
+        /* Hide default cursor */
+        * {
+            cursor: none !important;
+        }
+
+        /* Navigation System */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav.scrolled {
+            height: 60px;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--black);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.025em;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--black);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--black);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Page Management System */
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: pageEnter 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--white) 50%, var(--gray-100) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            letter-spacing: -0.04em;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 300;
+            color: var(--gray-600);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 3rem;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            border: 2px solid var(--black);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 1.2s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-cta-arrow {
+            transition: var(--transition);
+        }
+
+        .hero-cta:hover .hero-cta-arrow {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            padding: 8rem 0;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-slow);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--black);
+        }
+
+        .project-image {
+            height: 280px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover .project-image {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-category {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .project-description {
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .project-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .skill-tag {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Project Sub-pages */
+        .project-page {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--white);
+        }
+
+        .project-nav {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            color: var(--white);
+            padding: 1rem 0;
+            z-index: 999;
+            transform: translateY(-100%);
+            transition: var(--transition);
+        }
+
+        .project-nav.visible {
+            transform: translateY(0);
+        }
+
+        .project-nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .back-btn {
+            background: none;
+            border: 1px solid var(--white);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            letter-spacing: 0.025em;
+        }
+
+        .back-btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .project-header {
+            background: var(--black);
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .project-title-main {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .project-subtitle-main {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* About & Contact Pages */
+        .content-section {
+            padding: 8rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--black);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--black);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Loading System */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            transition: var(--transition-slow);
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            color: var(--gray-700);
+        }
+
+        .loader-progress {
+            width: 300px;
+            height: 2px;
+            background: var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-bar {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            animation: progressSlide 2.5s ease-in-out forwards;
+        }
+
+        @keyframes progressSlide {
+            to {
+                left: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor System -->
+    <div class="cursor"></div>
+    <div class="cursor-outline"></div>
+    <div class="cursor-text"></div>
+
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-text">LOADING PORTFOLIO</div>
+            <div class="loader-progress">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#" class="logo" onclick="showPage('home')">SRIMAN REDDY</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="active">HOME</a></li>
+                <li><a href="#" onclick="showPage('portfolio')">PORTFOLIO</a></li>
+                <li><a href="#" onclick="showPage('about')">ABOUT</a></li>
+                <li><a href="#" onclick="showPage('contact')">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Digital Content Coordinator</div>
+                <h1 class="hero-title">STRATEGIC<br>DIGITAL<br>EXCELLENCE</h1>
+                <p class="hero-subtitle">Specializing in website accessibility compliance, social media strategy, graphic design, and multi-stakeholder communication for educational institutions</p>
+                <a href="#" class="hero-cta" onclick="showPage('portfolio')">
+                    <span>EXPLORE PROJECTS</span>
+                    <span class="hero-cta-arrow">→</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio" class="page">
+        <section class="portfolio-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">FEATURED PROJECTS</h2>
+                    <p class="section-subtitle">Comprehensive digital solutions demonstrating expertise in content coordination, accessibility compliance, and stakeholder management</p>
+                </div>
+
+                <div class="portfolio-grid">
+                    <div class="project-card" onclick="showProject('accessibility-audit')" data-cursor="View Project">
+                        <div class="project-image">♿</div>
+                        <div class="project-content">
+                            <div class="project-category">Web Accessibility</div>
+                            <h3 class="project-title">ADA Compliance Monitoring Platform</h3>
+                            <p class="project-description">Comprehensive accessibility compliance system for monitoring ADA Title II requirements across multiple institutional websites with automated WCAG 2.1 validation.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">WCAG 2.1</span>
+                                <span class="skill-tag">ADA Title II</span>
+                                <span class="skill-tag">Automated Testing</span>
+                                <span class="skill-tag">Compliance Reporting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="showProject('social-dashboard')" data-cursor="View Project">
+                        <div class="project-image">📱</div>
+                        <div class="project-content">
+                            <div class="project-category">Social Media Strategy</div>
+                            <h3 class="project-title">Multi-Platform Social Media Hub</h3>
+                            <p class="project-description">Integrated social media management system for coordinating content across platforms while maintaining brand guidelines and institutional compliance standards.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">Content Calendar</span>
+                                <span class="skill-tag">Analytics</span>
+                                <span class="skill-tag">Brand Compliance</span>
+                                <span class="skill-tag">Multi-Platform</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="showProject('design-system')" data-cursor="View Project">
+                        <div class="project-image">🎨</div>
+                        <div class="project-content">
+                            <div class="project-category">Graphic Design</div>
+                            <h3 class="project-title">Brand Guidelines & Design System</h3>
+                            <p class="project-description">Comprehensive visual identity system with design templates for flyers, brochures, digital advertisements, and marketing materials across multiple departments.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">Adobe Creative Suite</span>
+                                <span class="skill-tag">Brand Guidelines</span>
+                                <span class="skill-tag">Design Templates</span>
+                                <span class="skill-tag">Asset Management</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="showProject('analytics-platform')" data-cursor="View Project">
+                        <div class="project-image">📊</div>
+                        <div class="project-content">
+                            <div class="project-category">Digital Analytics</div>
+                            <h3 class="project-title">Performance Analytics Dashboard</h3>
+                            <p class="project-description">Advanced analytics platform utilizing Google Analytics for monitoring digital communication effectiveness with automated reporting and stakeholder insights.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">Google Analytics</span>
+                                <span class="skill-tag">Data Visualization</span>
+                                <span class="skill-tag">Automated Reporting</span>
+                                <span class="skill-tag">KPI Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="showProject('communication-hub')" data-cursor="View Project">
+                        <div class="project-image">🤝</div>
+                        <div class="project-content">
+                            <div class="project-category">Stakeholder Management</div>
+                            <h3 class="project-title">Multi-Stakeholder Communication Hub</h3>
+                            <p class="project-description">Centralized communication platform for coordinating with multiple departments, managing content approval workflows, and maintaining stakeholder relationships.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">Project Management</span>
+                                <span class="skill-tag">Workflow Automation</span>
+                                <span class="skill-tag">Team Collaboration</span>
+                                <span class="skill-tag">Content Approval</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="showProject('content-strategy')" data-cursor="View Project">
+                        <div class="project-image">📝</div>
+                        <div class="project-content">
+                            <div class="project-category">Content Strategy</div>
+                            <h3 class="project-title">UX/UI Content Management System</h3>
+                            <p class="project-description">Strategic content planning platform with UX/UI recommendations, multi-website management capabilities, and brand guideline integration for institutional websites.</p>
+                            <div class="project-skills">
+                                <span class="skill-tag">UX/UI Strategy</span>
+                                <span class="skill-tag">Content Planning</span>
+                                <span class="skill-tag">Website Management</span>
+                                <span class="skill-tag">Brand Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ABOUT</h2>
+                    <p class="section-subtitle">Digital content strategist with expertise in accessibility compliance and multi-platform coordination</p>
+                </div>
+
+                <div class="about-grid">
+                    <div>
+                        <h3 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.025em;">Digital Content Coordinator</h3>
+                        <p style="font-size: 1.2rem; line-height: 1.7; margin-bottom: 2rem; color: var(--gray-600);">
+                            Graduate student with comprehensive expertise in digital content coordination, accessibility compliance, and multi-stakeholder communication for educational institutions.
+                        </p>
+                        <p style="font-size: 1.2rem; line-height: 1.7; margin-bottom: 2rem; color: var(--gray-600);">
+                            Specialized in website design and management, social media strategy, graphic design, and analytics-driven content optimization while ensuring ADA Title II compliance and brand guideline adherence.
+                        </p>
+                        <p style="font-size: 1.2rem; line-height: 1.7; color: var(--gray-600);">
+                            Proficient in Adobe Creative Suite, Google Analytics, Microsoft Office Suite, and HTML with strong organizational skills for managing multiple projects across various stakeholder groups.
+                        </p>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-number">4.0</span>
+                                <div class="stat-label">Graduate GPA</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">20+</span>
+                                <div class="stat-label">Projects Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">100%</span>
+                                <div class="stat-label">ADA Compliance</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">15+</span>
+                                <div class="stat-label">Stakeholder Groups</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--gray-100); padding: 4rem; border: 1px solid var(--gray-200);">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Core Competencies</h3>
+                        <div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--black);">🌐 Website Design & Management</h4>
+                                <p style="color: var(--gray-600); line-height: 1.6;">ADA Title II compliance, UX/UI implementation, brand guideline integration, multi-site content strategy</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--black);">📱 Social Media Coordination</h4>
+                                <p style="color: var(--gray-600); line-height: 1.6;">Multi-platform content management, brand guideline compliance, analytics tracking, engagement optimization</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--black);">🎨 Graphic Design Excellence</h4>
+                                <p style="color: var(--gray-600); line-height: 1.6;">Adobe Creative Suite mastery, marketing material creation, brand consistency, template development</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--black);">📊 Analytics & Reporting</h4>
+                                <p style="color: var(--gray-600); line-height: 1.6;">Google Analytics expertise, performance monitoring, stakeholder reporting, data-driven optimization</p>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; color: var(--black);">🤝 Stakeholder Communication</h4>
+                                <p style="color: var(--gray-600); line-height: 1.6;">Multi-department coordination, project management, content evaluation, collaborative workflow management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="content-section" style="background: var(--gray-100);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">CONTACT</h2>
+                    <p class="section-subtitle">Ready to contribute to institutional digital excellence</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div>
+                        <h3 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem;">Let's Collaborate</h3>
+                        <p style="font-size: 1.2rem; line-height: 1.7; margin-bottom: 4rem; color: var(--gray-600);">
+                            Seeking opportunities to enhance institutional digital presence through strategic content coordination, accessibility compliance, and innovative design solutions.
+                        </p>
+
+                        <div>
+                            <div style="margin-bottom: 3rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">📧 Email</h4>
+                                <p style="color: var(--gray-600); font-size: 1.1rem;">RY33734@umbc.edu</p>
+                            </div>
+                            <div style="margin-bottom: 3rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">📱 Phone</h4>
+                                <p style="color: var(--gray-600); font-size: 1.1rem;">224-584-5526</p>
+                            </div>
+                            <div style="margin-bottom: 3rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">🔗 LinkedIn</h4>
+                                <p style="color: var(--gray-600); font-size: 1.1rem;">linkedin.com/in/p-sriman-reddy-2b97b5232</p>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">💻 Portfolio</h4>
+                                <p style="color: var(--gray-600); font-size: 1.1rem;">sriman-p.me</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); padding: 4rem; border: 1px solid var(--gray-200); text-align: center;">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 3rem;">Position Availability</h3>
+
+                        <div style="background: var(--black); color: var(--white); padding: 3rem; margin-bottom: 3rem;">
+                            <div style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">Fall 2025</div>
+                            <div style="font-size: 1.1rem; opacity: 0.9;">August 24 - December 27, 2025</div>
+                        </div>
+
+                        <div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Schedule</h4>
+                                <p style="color: var(--gray-600);">20 hours/week</p>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Location</h4>
+                                <p style="color: var(--gray-600);">On-campus, Baltimore MD</p>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Position Type</h4>
+                                <p style="color: var(--gray-600);">Graduate Assistant</p>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Status</h4>
+                                <p style="color: var(--gray-600);">Degree-seeking Graduate Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PROJECT SUB-PAGES -->
+
+    <!-- ADA Compliance Monitoring Platform -->
+    <div id="accessibility-platform" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">ADA Compliance Monitoring Platform</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">ADA COMPLIANCE MONITORING</h1>
+                    <p class="project-subtitle-main">Comprehensive accessibility compliance system for institutional websites with automated WCAG 2.1 validation and ADA Title II monitoring</p>
+                </div>
+            </div>
+
+            <style>
+                .accessibility-demo {
+                    background: var(--gray-100);
+                    padding: 6rem 0;
+                }
+
+                .compliance-dashboard {
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 8px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-lg);
+                }
+
+                .dashboard-header {
+                    background: var(--black);
+                    color: var(--white);
+                    padding: 2rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .dashboard-title {
+                    font-size: 1.75rem;
+                    font-weight: 700;
+                }
+
+                .live-status {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 0.75rem 1.5rem;
+                    border-radius: 4px;
+                }
+
+                .status-dot {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: #22c55e;
+                    animation: pulse 2s infinite;
+                }
+
+                @keyframes pulse {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.5; }
+                }
+
+                .dashboard-tabs {
+                    background: var(--gray-100);
+                    padding: 1.5rem 2rem;
+                    border-bottom: 1px solid var(--gray-300);
+                }
+
+                .tab-nav {
+                    display: flex;
+                    gap: 3rem;
+                    list-style: none;
+                }
+
+                .tab-btn {
+                    background: none;
+                    border: none;
+                    padding: 0.75rem 0;
+                    cursor: pointer;
+                    font-weight: 600;
+                    color: var(--gray-600);
+                    transition: var(--transition);
+                    border-bottom: 3px solid transparent;
+                    font-size: 1rem;
+                }
+
+                .tab-btn.active {
+                    color: var(--black);
+                    border-bottom-color: var(--black);
+                }
+
+                .dashboard-content {
+                    padding: 3rem 2rem;
+                }
+
+                .metrics-row {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 2rem;
+                    margin-bottom: 4rem;
+                }
+
+                .metric-widget {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    padding: 2rem;
+                    text-align: center;
+                    transition: var(--transition);
+                    border-radius: 4px;
+                }
+
+                .metric-widget:hover {
+                    border-color: var(--black);
+                    transform: translateY(-3px);
+                    box-shadow: var(--shadow);
+                }
+
+                .metric-value {
+                    font-size: 3rem;
+                    font-weight: 900;
+                    margin-bottom: 0.5rem;
+                    display: block;
+                }
+
+                .metric-value.success { color: #22c55e; }
+                .metric-value.warning { color: #f59e0b; }
+                .metric-value.error { color: #ef4444; }
+
+                .metric-label {
+                    font-size: 1rem;
+                    color: var(--gray-600);
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                }
+
+                .compliance-table {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 4px;
+                    overflow: hidden;
+                    margin-bottom: 3rem;
+                }
+
+                .table-header {
+                    background: var(--gray-100);
+                    padding: 1.5rem;
+                    font-weight: 700;
+                    border-bottom: 1px solid var(--gray-300);
+                    font-size: 1.1rem;
+                }
+
+                .table-row {
+                    display: grid;
+                    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+                    padding: 1.5rem;
+                    border-bottom: 1px solid var(--gray-200);
+                    align-items: center;
+                    transition: var(--transition);
+                }
+
+                .table-row:hover {
+                    background: var(--gray-100);
+                }
+
+                .table-row:last-child {
+                    border-bottom: none;
+                }
+
+                .compliance-score {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                }
+
+                .score-bar {
+                    width: 100px;
+                    height: 8px;
+                    background: var(--gray-200);
+                    border-radius: 4px;
+                    overflow: hidden;
+                }
+
+                .score-fill {
+                    height: 100%;
+                    background: var(--black);
+                    transition: width 1s ease;
+                }
+
+                .compliance-badge {
+                    padding: 0.5rem 1rem;
+                    border-radius: 4px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                }
+
+                .badge-pass { background: #dcfce7; color: #16a34a; }
+                .badge-warning { background: #fef3c7; color: #d97706; }
+                .badge-fail { background: #fecaca; color: #dc2626; }
+
+                .action-btn {
+                    background: var(--black);
+                    color: var(--white);
+                    border: none;
+                    padding: 0.5rem 1rem;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: var(--transition);
+                }
+
+                .action-btn:hover {
+                    background: var(--gray-800);
+                }
+
+                .action-btn.secondary {
+                    background: var(--white);
+                    color: var(--black);
+                    border: 1px solid var(--gray-300);
+                }
+
+                .action-btn.secondary:hover {
+                    border-color: var(--black);
+                }
+
+                .details-section {
+                    background: var(--white);
+                    padding: 4rem 0;
+                }
+
+                .details-grid {
+                    display: grid;
+                    grid-template-columns: 2fr 1fr;
+                    gap: 6rem;
+                    max-width: 1400px;
+                    margin: 0 auto;
+                }
+
+                .feature-list {
+                    list-style: none;
+                }
+
+                .feature-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    padding: 1rem;
+                    background: var(--gray-100);
+                    margin-bottom: 1rem;
+                    transition: var(--transition);
+                }
+
+                .feature-item:hover {
+                    background: var(--black);
+                    color: var(--white);
+                }
+
+                .feature-icon {
+                    font-size: 1.5rem;
+                }
+
+                .tech-specs {
+                    background: var(--gray-100);
+                    padding: 3rem;
+                    border: 1px solid var(--gray-300);
+                }
+
+                .spec-item {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 1rem 0;
+                    border-bottom: 1px solid var(--gray-300);
+                }
+
+                .spec-item:last-child {
+                    border-bottom: none;
+                }
+            </style>
+
+            <div class="accessibility-demo">
+                <div class="container">
+                    <div class="compliance-dashboard">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Accessibility Compliance Monitor</div>
+                            <div class="live-status">
+                                <div class="status-dot"></div>
+                                <span>Live Monitoring Active</span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-tabs">
+                            <ul class="tab-nav">
+                                <li><button class="tab-btn active">Overview</button></li>
+                                <li><button class="tab-btn">Websites</button></li>
+                                <li><button class="tab-btn">Reports</button></li>
+                                <li><button class="tab-btn">Remediation</button></li>
+                                <li><button class="tab-btn">Settings</button></li>
+                            </ul>
+                        </div>
+
+                        <div class="dashboard-content">
+                            <div class="metrics-row">
+                                <div class="metric-widget">
+                                    <span class="metric-value success">96%</span>
+                                    <div class="metric-label">Overall Compliance</div>
+                                </div>
+                                <div class="metric-widget">
+                                    <span class="metric-value">42</span>
+                                    <div class="metric-label">Websites Monitored</div>
+                                </div>
+                                <div class="metric-widget">
+                                    <span class="metric-value error">8</span>
+                                    <div class="metric-label">Critical Issues</div>
+                                </div>
+                                <div class="metric-widget">
+                                    <span class="metric-value warning">23</span>
+                                    <div class="metric-label">Warnings</div>
+                                </div>
+                            </div>
+
+                            <div class="compliance-table">
+                                <div class="table-header">Department Website Compliance Status</div>
+                                <div class="table-row" style="font-weight: 600; background: var(--gray-100);">
+                                    <div>Website</div>
+                                    <div>WCAG Score</div>
+                                    <div>Status</div>
+                                    <div>Last Scan</div>
+                                    <div>Actions</div>
+                                </div>
+                                <div class="table-row">
+                                    <div>Computer Science & Engineering</div>
+                                    <div class="compliance-score">
+                                        <div class="score-bar">
+                                            <div class="score-fill" style="width: 94%;"></div>
+                                        </div>
+                                        <span>94%</span>
+                                    </div>
+                                    <div><span class="compliance-badge badge-pass">Pass</span></div>
+                                    <div>2 hours ago</div>
+                                    <div><button class="action-btn secondary">View Report</button></div>
+                                </div>
+                                <div class="table-row">
+                                    <div>Mechanical Engineering</div>
+                                    <div class="compliance-score">
+                                        <div class="score-bar">
+                                            <div class="score-fill" style="width: 78%;"></div>
+                                        </div>
+                                        <span>78%</span>
+                                    </div>
+                                    <div><span class="compliance-badge badge-warning">Warning</span></div>
+                                    <div>6 hours ago</div>
+                                    <div><button class="action-btn">Fix Issues</button></div>
+                                </div>
+                                <div class="table-row">
+                                    <div>Information Systems</div>
+                                    <div class="compliance-score">
+                                        <div class="score-bar">
+                                            <div class="score-fill" style="width: 98%;"></div>
+                                        </div>
+                                        <span>98%</span>
+                                    </div>
+                                    <div><span class="compliance-badge badge-pass">Pass</span></div>
+                                    <div>1 hour ago</div>
+                                    <div><button class="action-btn secondary">View Report</button></div>
+                                </div>
+                                <div class="table-row">
+                                    <div>Chemical Engineering</div>
+                                    <div class="compliance-score">
+                                        <div class="score-bar">
+                                            <div class="score-fill" style="width: 62%;"></div>
+                                        </div>
+                                        <span>62%</span>
+                                    </div>
+                                    <div><span class="compliance-badge badge-fail">Fail</span></div>
+                                    <div>4 hours ago</div>
+                                    <div><button class="action-btn">Urgent Fix</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem; letter-spacing: -0.025em;">Project Overview</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Comprehensive accessibility compliance monitoring system designed for educational institutions to ensure ADA Title II compliance across all digital properties. The platform provides real-time WCAG 2.1 validation, automated reporting, and remediation guidance.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Key Features</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">🔍</span>
+                                    <span>Automated WCAG 2.1 AA/AAA compliance scanning</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>Real-time accessibility metrics and reporting</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🚨</span>
+                                    <span>Instant alerts for critical accessibility violations</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🛠️</span>
+                                    <span>Step-by-step remediation guidance and code fixes</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📈</span>
+                                    <span>Progress tracking and compliance trend analysis</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">👥</span>
+                                    <span>Multi-stakeholder dashboard with role-based access</span>
+                                </li>
+                            </ul>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 2rem;">Impact & Results</h3>
+                            <p style="font-size: 1.1rem; line-height: 1.7; color: var(--gray-600);">
+                                Successfully improved institutional accessibility compliance from 72% to 96% across 42 department websites. Reduced accessibility violation response time by 85% through automated monitoring and prioritized remediation workflows. Enhanced coordination between IT, design, and content teams through centralized compliance tracking.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Technical Specifications</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Standards</span>
+                                    <span>WCAG 2.1 AA/AAA, ADA Title II</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Testing Tools</span>
+                                    <span>axe-core, WAVE, Pa11y</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Monitoring</span>
+                                    <span>24/7 Automated Scanning</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Reporting</span>
+                                    <span>Real-time Dashboards</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Integration</span>
+                                    <span>CMS, Analytics, Notifications</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Coverage</span>
+                                    <span>42+ Institutional Websites</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Compliance Standards</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <ul style="list-style: none;">
+                                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                        <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                        <span>WCAG 2.1 Level AA Compliance</span>
+                                    </li>
+                                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                        <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                        <span>ADA Title II Requirements</span>
+                                    </li>
+                                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                        <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                        <span>Section 508 Standards</span>
+                                    </li>
+                                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                        <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                        <span>Institutional Policy Alignment</span>
+                                    </li>
+                                    <li style="display: flex; align-items: center; gap: 1rem;">
+                                        <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                        <span>Screen Reader Compatibility</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Project Timeline</h3>
+                            <div style="background: var(--gray-100); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>Planning & Research:</strong> 3 weeks</div>
+                                <div style="margin-bottom: 1rem;"><strong>Platform Development:</strong> 8 weeks</div>
+                                <div style="margin-bottom: 1rem;"><strong>Testing & Integration:</strong> 2 weeks</div>
+                                <div style="margin-bottom: 1rem;"><strong>Stakeholder Training:</strong> 1 week</div>
+                                <div><strong>Total Duration:</strong> 14 weeks</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Media Management Dashboard -->
+    <div id="social-dashboard" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">Multi-Platform Social Media Hub</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">SOCIAL MEDIA MANAGEMENT</h1>
+                    <p class="project-subtitle-main">Integrated multi-platform content coordination system with brand compliance monitoring and engagement analytics</p>
+                </div>
+            </div>
+
+            <style>
+                .social-demo {
+                    background: var(--gray-100);
+                    padding: 6rem 0;
+                }
+
+                .social-dashboard {
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 8px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-lg);
+                }
+
+                .social-header {
+                    background: var(--black);
+                    color: var(--white);
+                    padding: 2rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .social-nav {
+                    background: var(--gray-100);
+                    padding: 1.5rem 2rem;
+                    border-bottom: 1px solid var(--gray-300);
+                }
+
+                .platform-tabs {
+                    display: flex;
+                    gap: 2rem;
+                    list-style: none;
+                }
+
+                .platform-tab {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    padding: 0.75rem 1.5rem;
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    cursor: pointer;
+                    transition: var(--transition);
+                    font-weight: 500;
+                }
+
+                .platform-tab.active {
+                    background: var(--black);
+                    color: var(--white);
+                    border-color: var(--black);
+                }
+
+                .platform-icon {
+                    font-size: 1.2rem;
+                }
+
+                .social-content {
+                    display: grid;
+                    grid-template-columns: 1fr 300px;
+                    min-height: 600px;
+                }
+
+                .content-area {
+                    padding: 2rem;
+                }
+
+                .content-calendar {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 4px;
+                    overflow: hidden;
+                    margin-bottom: 2rem;
+                }
+
+                .calendar-header {
+                    background: var(--gray-100);
+                    padding: 1rem;
+                    font-weight: 600;
+                    display: flex;
+                    justify-content: between;
+                    align-items: center;
+                }
+
+                .calendar-grid {
+                    display: grid;
+                    grid-template-columns: repeat(7, 1fr);
+                    gap: 1px;
+                    background: var(--gray-300);
+                }
+
+                .calendar-day {
+                    background: var(--white);
+                    padding: 1rem;
+                    min-height: 80px;
+                    position: relative;
+                    transition: var(--transition);
+                }
+
+                .calendar-day:hover {
+                    background: var(--gray-100);
+                }
+
+                .calendar-day.has-content::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 4px;
+                    right: 4px;
+                    width: 8px;
+                    height: 8px;
+                    background: var(--black);
+                    border-radius: 50%;
+                }
+
+                .day-number {
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                }
+
+                .post-preview {
+                    background: var(--gray-100);
+                    padding: 0.5rem;
+                    margin-top: 0.5rem;
+                    font-size: 0.7rem;
+                    border-radius: 2px;
+                }
+
+                .sidebar {
+                    background: var(--gray-100);
+                    padding: 2rem;
+                    border-left: 1px solid var(--gray-300);
+                }
+
+                .metrics-section {
+                    margin-bottom: 3rem;
+                }
+
+                .metric-item {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 1rem;
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    margin-bottom: 0.5rem;
+                    transition: var(--transition);
+                }
+
+                .metric-item:hover {
+                    border-color: var(--black);
+                }
+
+                .metric-value {
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                }
+
+                .recent-posts {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 4px;
+                    overflow: hidden;
+                }
+
+                .recent-post {
+                    padding: 1rem;
+                    border-bottom: 1px solid var(--gray-200);
+                    transition: var(--transition);
+                }
+
+                .recent-post:hover {
+                    background: var(--gray-100);
+                }
+
+                .recent-post:last-child {
+                    border-bottom: none;
+                }
+
+                .post-meta {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    font-size: 0.8rem;
+                    color: var(--gray-600);
+                    margin-bottom: 0.5rem;
+                }
+
+                .post-content {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                .engagement-stats {
+                    display: flex;
+                    gap: 1rem;
+                    margin-top: 0.5rem;
+                    font-size: 0.8rem;
+                    color: var(--gray-600);
+                }
+
+                .compose-section {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    border-radius: 4px;
+                    padding: 1.5rem;
+                    margin-bottom: 2rem;
+                }
+
+                .compose-textarea {
+                    width: 100%;
+                    min-height: 100px;
+                    border: 1px solid var(--gray-300);
+                    padding: 1rem;
+                    resize: vertical;
+                    font-family: inherit;
+                    margin-bottom: 1rem;
+                }
+
+                .compose-actions {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .compose-btn {
+                    background: var(--black);
+                    color: var(--white);
+                    border: none;
+                    padding: 0.75rem 1.5rem;
+                    cursor: pointer;
+                    font-weight: 500;
+                    transition: var(--transition);
+                }
+
+                .compose-btn:hover {
+                    background: var(--gray-800);
+                }
+
+                .compose-btn.secondary {
+                    background: var(--white);
+                    color: var(--black);
+                    border: 1px solid var(--gray-300);
+                }
+            </style>
+
+            <div class="social-demo">
+                <div class="container">
+                    <div class="social-dashboard">
+                        <div class="social-header">
+                            <div>
+                                <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Social Media Command Center</h2>
+                                <p style="opacity: 0.8;">Multi-platform content coordination with brand compliance</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="action-btn">Schedule Post</button>
+                                <button class="action-btn secondary">Analytics Report</button>
+                            </div>
+                        </div>
+
+                        <div class="social-nav">
+                            <ul class="platform-tabs">
+                                <li class="platform-tab active">
+                                    <span class="platform-icon">📘</span>
+                                    <span>Facebook</span>
+                                </li>
+                                <li class="platform-tab">
+                                    <span class="platform-icon">📸</span>
+                                    <span>Instagram</span>
+                                </li>
+                                <li class="platform-tab">
+                                    <span class="platform-icon">🐦</span>
+                                    <span>Twitter</span>
+                                </li>
+                                <li class="platform-tab">
+                                    <span class="platform-icon">💼</span>
+                                    <span>LinkedIn</span>
+                                </li>
+                                <li class="platform-tab">
+                                    <span class="platform-icon">🎓</span>
+                                    <span>myUMBC</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="social-content">
+                            <div class="content-area">
+                                <div class="compose-section">
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Create New Post</h3>
+                                    <textarea class="compose-textarea" placeholder="What's happening in COEIT today? Remember to follow institutional brand guidelines..."></textarea>
+                                    <div class="compose-actions">
+                                        <div style="display: flex; gap: 1rem;">
+                                            <button class="compose-btn secondary">📷 Add Media</button>
+                                            <button class="compose-btn secondary">📅 Schedule</button>
+                                            <button class="compose-btn secondary">🔗 Add Link</button>
+                                        </div>
+                                        <button class="compose-btn">Publish Post</button>
+                                    </div>
+                                </div>
+
+                                <div class="content-calendar">
+                                    <div class="calendar-header">
+                                        <h3 style="font-weight: 600;">Content Calendar - March 2025</h3>
+                                        <div style="display: flex; gap: 1rem;">
+                                            <button style="background: none; border: none; cursor: pointer;">←</button>
+                                            <button style="background: none; border: none; cursor: pointer;">→</button>
+                                        </div>
+                                    </div>
+                                    <div class="calendar-grid">
+                                        <div class="calendar-day">
+                                            <div class="day-number">1</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">2</div>
+                                            <div class="post-preview">Engineering Week Kickoff</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">3</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">4</div>
+                                            <div class="post-preview">Student Spotlight</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">5</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">6</div>
+                                            <div class="post-preview">Research Update</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">7</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">8</div>
+                                            <div class="post-preview">Career Fair Promo</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">9</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">10</div>
+                                            <div class="post-preview">Faculty Achievement</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">11</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">12</div>
+                                        </div>
+                                        <div class="calendar-day has-content">
+                                            <div class="day-number">13</div>
+                                            <div class="post-preview">Alumni Feature</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">14</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sidebar">
+                                <div class="metrics-section">
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Performance Metrics</h3>
+                                    <div class="metric-item">
+                                        <span>Total Reach</span>
+                                        <span class="metric-value">45.2K</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span>Engagement Rate</span>
+                                        <span class="metric-value">8.7%</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span>New Followers</span>
+                                        <span class="metric-value">+156</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span>Brand Compliance</span>
+                                        <span class="metric-value">98%</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Recent Posts</h3>
+                                    <div class="recent-posts">
+                                        <div class="recent-post">
+                                            <div class="post-meta">
+                                                <span>📘 Facebook</span>
+                                                <span>2 hours ago</span>
+                                            </div>
+                                            <div class="post-content">Congratulations to our Computer Science students for winning the regional hackathon! 🏆</div>
+                                            <div class="engagement-stats">
+                                                <span>👍 87</span>
+                                                <span>💬 23</span>
+                                                <span>🔄 12</span>
+                                            </div>
+                                        </div>
+                                        <div class="recent-post">
+                                            <div class="post-meta">
+                                                <span>📸 Instagram</span>
+                                                <span>6 hours ago</span>
+                                            </div>
+                                            <div class="post-content">Behind the scenes at our Mechanical Engineering lab - innovation in action! #UMBCEngineering</div>
+                                            <div class="engagement-stats">
+                                                <span>❤️ 124</span>
+                                                <span>💬 18</span>
+                                                <span>📤 8</span>
+                                            </div>
+                                        </div>
+                                        <div class="recent-post">
+                                            <div class="post-meta">
+                                                <span>🎓 myUMBC</span>
+                                                <span>1 day ago</span>
+                                            </div>
+                                            <div class="post-content">Spring 2025 Career Fair - March 15th, Commons. Connect with top tech companies!</div>
+                                            <div class="engagement-stats">
+                                                <span>👀 456</span>
+                                                <span>💬 34</span>
+                                                <span>📅 89</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">Social Media Strategy</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Comprehensive multi-platform social media management system designed for educational institutions. Coordinates content across Facebook, Instagram, Twitter, LinkedIn, and myUMBC while ensuring brand guideline compliance and maximizing engagement.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Platform Management</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">📅</span>
+                                    <span>Unified content calendar with cross-platform scheduling</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎯</span>
+                                    <span>Automated brand guideline compliance checking</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>Real-time engagement analytics and performance tracking</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">👥</span>
+                                    <span>Multi-stakeholder approval workflow system</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🔄</span>
+                                    <span>Content recycling and optimization recommendations</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📱</span>
+                                    <span>myUMBC integration for seamless campus communication</span>
+                                </li>
+                            </ul>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 2rem;">Results & Impact</h3>
+                            <p style="font-size: 1.1rem; line-height: 1.7; color: var(--gray-600);">
+                                Increased overall social media engagement by 127% across all platforms. Improved brand compliance rate to 98% through automated checking. Reduced content creation time by 60% with streamlined workflows and template systems. Enhanced cross-department coordination with centralized calendar management.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Platform Coverage</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Facebook</span>
+                                    <span>Official pages, Events, Groups</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Instagram</span>
+                                    <span>Feed, Stories, Reels, IGTV</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Twitter</span>
+                                    <span>Tweets, Threads, Spaces</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">LinkedIn</span>
+                                    <span>Company page, Articles, Updates</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">myUMBC</span>
+                                    <span>Posts, Events, File sharing</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Analytics Tracking</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Engagement rates and reach metrics</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Audience growth and demographics</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Content performance optimization</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Brand compliance monitoring</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Automated reporting and insights</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Content Guidelines</h3>
+                            <div style="background: var(--gray-100); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>Brand Voice:</strong> Professional, approachable, educational</div>
+                                <div style="margin-bottom: 1rem;"><strong>Visual Standards:</strong> UMBC color palette, approved fonts</div>
+                                <div style="margin-bottom: 1rem;"><strong>Content Types:</strong> Educational, promotional, community</div>
+                                <div style="margin-bottom: 1rem;"><strong>Approval Process:</strong> Dean's office review required</div>
+                                <div><strong>Compliance:</strong> University social media policy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brand Guidelines & Design System -->
+    <div id="design-system" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">Brand Guidelines & Design System</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">BRAND DESIGN SYSTEM</h1>
+                    <p class="project-subtitle-main">Comprehensive visual identity framework with Adobe Creative Suite templates for institutional marketing materials</p>
+                </div>
+            </div>
+
+            <style>
+                .design-demo {
+                    background: var(--white);
+                    padding: 6rem 0;
+                }
+
+                .brand-showcase {
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    display: grid;
+                    grid-template-columns: 1fr 2fr;
+                    gap: 4rem;
+                    margin-bottom: 6rem;
+                }
+
+                .brand-elements {
+                    background: var(--gray-100);
+                    padding: 3rem;
+                    border: 1px solid var(--gray-300);
+                }
+
+                .logo-section {
+                    margin-bottom: 3rem;
+                }
+
+                .logo-display {
+                    background: var(--white);
+                    padding: 2rem;
+                    text-align: center;
+                    border: 1px solid var(--gray-300);
+                    margin: 1rem 0;
+                }
+
+                .logo-primary {
+                    font-size: 2rem;
+                    font-weight: 900;
+                    color: var(--black);
+                    letter-spacing: -0.025em;
+                }
+
+                .color-palette {
+                    margin-bottom: 3rem;
+                }
+
+                .color-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                    gap: 1rem;
+                    margin: 1rem 0;
+                }
+
+                .color-swatch {
+                    height: 80px;
+                    border: 1px solid var(--gray-300);
+                    display: flex;
+                    align-items: end;
+                    justify-content: center;
+                    padding: 0.5rem;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    color: var(--white);
+                    text-shadow: 0 0 4px rgba(0,0,0,0.5);
+                }
+
+                .swatch-primary { background: #000000; }
+                .swatch-secondary { background: #666666; }
+                .swatch-accent { background: #ffffff; color: var(--black) !important; text-shadow: none; }
+                .swatch-success { background: #22c55e; }
+                .swatch-warning { background: #f59e0b; }
+                .swatch-error { background: #ef4444; }
+
+                .typography-section {
+                    margin-bottom: 3rem;
+                }
+
+                .font-sample {
+                    background: var(--white);
+                    padding: 1.5rem;
+                    border: 1px solid var(--gray-300);
+                    margin: 1rem 0;
+                }
+
+                .font-display {
+                    font-size: 2rem;
+                    font-weight: 900;
+                    margin-bottom: 0.5rem;
+                }
+
+                .font-body {
+                    font-size: 1rem;
+                    line-height: 1.6;
+                    color: var(--gray-600);
+                }
+
+                .materials-showcase {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 2rem;
+                }
+
+                .material-item {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    transition: var(--transition);
+                    overflow: hidden;
+                }
+
+                .material-item:hover {
+                    transform: translateY(-5px);
+                    box-shadow: var(--shadow-lg);
+                }
+
+                .material-preview {
+                    height: 200px;
+                    background: var(--gray-100);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 3rem;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .flyer-preview {
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(135deg, var(--black) 0%, var(--gray-800) 100%);
+                    color: var(--white);
+                    padding: 1rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                }
+
+                .flyer-header {
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                }
+
+                .flyer-title {
+                    font-size: 1.2rem;
+                    font-weight: 900;
+                    line-height: 1.2;
+                }
+
+                .brochure-preview {
+                    background: var(--white);
+                    color: var(--black);
+                    padding: 1rem;
+                    border-left: 4px solid var(--black);
+                }
+
+                .material-info {
+                    padding: 1.5rem;
+                }
+
+                .material-title {
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                }
+
+                .material-description {
+                    color: var(--gray-600);
+                    font-size: 0.9rem;
+                    margin-bottom: 1rem;
+                }
+
+                .material-specs {
+                    display: flex;
+                    gap: 0.5rem;
+                    flex-wrap: wrap;
+                }
+
+                .spec-tag {
+                    background: var(--gray-200);
+                    color: var(--gray-700);
+                    padding: 0.25rem 0.75rem;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+
+                .template-library {
+                    background: var(--gray-100);
+                    padding: 4rem 0;
+                    margin-top: 4rem;
+                }
+
+                .template-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 2rem;
+                    max-width: 1400px;
+                    margin: 0 auto;
+                }
+
+                .template-card {
+                    background: var(--white);
+                    border: 1px solid var(--gray-300);
+                    transition: var(--transition);
+                    overflow: hidden;
+                }
+
+                .template-card:hover {
+                    border-color: var(--black);
+                    transform: translateY(-3px);
+                }
+
+                .template-preview {
+                    height: 150px;
+                    background: var(--gray-200);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 2rem;
+                }
+
+                .template-content {
+                    padding: 1.5rem;
+                }
+
+                .adobe-tools {
+                    display: flex;
+                    gap: 0.5rem;
+                    margin-top: 1rem;
+                }
+
+                .adobe-badge {
+                    background: var(--black);
+                    color: var(--white);
+                    padding: 0.25rem 0.75rem;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                }
+            </style>
+
+            <div class="design-demo">
+                <div class="container">
+                    <div class="brand-showcase">
+                        <div class="brand-elements">
+                            <div class="logo-section">
+                                <h3 style="font-weight: 700; margin-bottom: 1rem;">Brand Identity</h3>
+                                <div class="logo-display">
+                                    <div class="logo-primary">COEIT</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-600); margin-top: 0.5rem;">Primary Logo</div>
+                                </div>
+                                <div class="logo-display" style="background: var(--black);">
+                                    <div class="logo-primary" style="color: var(--white);">COEIT</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-400); margin-top: 0.5rem;">Reversed Logo</div>
+                                </div>
+                            </div>
+
+                            <div class="color-palette">
+                                <h3 style="font-weight: 700; margin-bottom: 1rem;">Color Palette</h3>
+                                <div class="color-grid">
+                                    <div class="color-swatch swatch-primary">#000000</div>
+                                    <div class="color-swatch swatch-secondary">#666666</div>
+                                    <div class="color-swatch swatch-accent">#FFFFFF</div>
+                                    <div class="color-swatch swatch-success">#22C55E</div>
+                                    <div class="color-swatch swatch-warning">#F59E0B</div>
+                                    <div class="color-swatch swatch-error">#EF4444</div>
+                                </div>
+                            </div>
+
+                            <div class="typography-section">
+                                <h3 style="font-weight: 700; margin-bottom: 1rem;">Typography</h3>
+                                <div class="font-sample">
+                                    <div class="font-display">Inter Bold</div>
+                                    <div class="font-body">Primary typeface for headings and important text. Professional, modern, and highly legible across all media.</div>
+                                </div>
+                                <div class="font-sample">
+                                    <div style="font-weight: 400; font-size: 1.5rem; margin-bottom: 0.5rem;">Inter Regular</div>
+                                    <div class="font-body">Secondary typeface for body text, captions, and supporting content. Maintains readability at all sizes.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="materials-showcase">
+                            <div class="material-item">
+                                <div class="material-preview">
+                                    <div class="flyer-preview">
+                                        <div class="flyer-header">COEIT Engineering</div>
+                                        <div class="flyer-title">Innovation<br/>Symposium<br/>2025</div>
+                                        <div style="font-size: 0.7rem;">March 15 • Student Center</div>
+                                    </div>
+                                </div>
+                                <div class="material-info">
+                                    <div class="material-title">Event Flyer Template</div>
+                                    <div class="material-description">Standard event promotion flyer with brand-compliant design elements</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">Print Ready</span>
+                                        <span class="spec-tag">Digital</span>
+                                        <span class="spec-tag">8.5x11"</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="material-item">
+                                <div class="material-preview">
+                                    <div class="brochure-preview">
+                                        <div style="font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">DEPARTMENT PROGRAMS</div>
+                                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Computer Science & Electrical Engineering</div>
+                                        <div style="font-size: 0.7rem; line-height: 1.4;">Undergraduate & Graduate Programs | Research Opportunities | Industry Partnerships</div>
+                                    </div>
+                                </div>
+                                <div class="material-info">
+                                    <div class="material-title">Program Brochure</div>
+                                    <div class="material-description">Departmental program overview with consistent branding and layout</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">Tri-fold</span>
+                                        <span class="spec-tag">Print</span>
+                                        <span class="spec-tag">11x17"</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="material-item">
+                                <div class="material-preview">📱</div>
+                                <div class="material-info">
+                                    <div class="material-title">Digital Advertisement</div>
+                                    <div class="material-description">Social media and web advertisement templates</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">Multiple Sizes</span>
+                                        <span class="spec-tag">Social Media</span>
+                                        <span class="spec-tag">Web</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="material-item">
+                                <div class="material-preview">📊</div>
+                                <div class="material-info">
+                                    <div class="material-title">Presentation Template</div>
+                                    <div class="material-description">PowerPoint template for departmental presentations</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">PowerPoint</span>
+                                        <span class="spec-tag">Branded</span>
+                                        <span class="spec-tag">16:9</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="material-item">
+                                <div class="material-preview">📧</div>
+                                <div class="material-info">
+                                    <div class="material-title">Email Newsletter</div>
+                                    <div class="material-description">Monthly newsletter template for stakeholder communication</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">HTML Email</span>
+                                        <span class="spec-tag">Responsive</span>
+                                        <span class="spec-tag">Mobile</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="material-item">
+                                <div class="material-preview">🎓</div>
+                                <div class="material-info">
+                                    <div class="material-title">Student Materials</div>
+                                    <div class="material-description">Academic program guides and informational materials</div>
+                                    <div class="material-specs">
+                                        <span class="spec-tag">Student Focused</span>
+                                        <span class="spec-tag">Accessible</span>
+                                        <span class="spec-tag">Multi-format</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="template-library">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem;">Adobe Creative Suite Templates</h2>
+                        <p style="color: var(--gray-600); font-size: 1.1rem;">Comprehensive template library for all departmental marketing needs</p>
+                    </div>
+
+                    <div class="template-grid" style="margin-top: 3rem;">
+                        <div class="template-card">
+                            <div class="template-preview">🎨</div>
+                            <div class="template-content">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Photoshop Templates</h4>
+                                <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 1rem;">Social media graphics, web banners, promotional materials</p>
+                                <div class="adobe-tools">
+                                    <span class="adobe-badge">PS</span>
+                                    <span class="spec-tag">15 Templates</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-preview">📄</div>
+                            <div class="template-content">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">InDesign Layouts</h4>
+                                <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 1rem;">Brochures, flyers, newsletters, annual reports</p>
+                                <div class="adobe-tools">
+                                    <span class="adobe-badge">ID</span>
+                                    <span class="spec-tag">20 Templates</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-preview">🎯</div>
+                            <div class="template-content">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Illustrator Graphics</h4>
+                                <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 1rem;">Logos, icons, infographics, vector illustrations</p>
+                                <div class="adobe-tools">
+                                    <span class="adobe-badge">AI</span>
+                                    <span class="spec-tag">25 Assets</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-preview">📹</div>
+                            <div class="template-content">
+                                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">After Effects Templates</h4>
+                                <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 1rem;">Motion graphics, promotional videos, animated content</p>
+                                <div class="adobe-tools">
+                                    <span class="adobe-badge">AE</span>
+                                    <span class="spec-tag">8 Templates</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">Design System Architecture</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Comprehensive brand guidelines and design system ensuring consistent visual identity across all institutional marketing materials. Built with Adobe Creative Suite integration and department-specific customization capabilities.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">System Components</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎨</span>
+                                    <span>Complete visual identity with logo variations and usage guidelines</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📐</span>
+                                    <span>Typography system with web and print font specifications</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎯</span>
+                                    <span>Color palette with accessibility-compliant contrast ratios</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📄</span>
+                                    <span>Template library covering all marketing material types</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">⚙️</span>
+                                    <span>Adobe Creative Suite integration with shared libraries</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>Brand compliance tracking and usage analytics</span>
+                                </li>
+                            </ul>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 2rem;">Impact & Efficiency</h3>
+                            <p style="font-size: 1.1rem; line-height: 1.7; color: var(--gray-600);">
+                                Reduced design time by 75% through standardized templates. Improved brand consistency across all departments by 95%. Enabled non-designers to create brand-compliant materials independently. Streamlined approval processes with clear guidelines and automated compliance checking.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Adobe Creative Suite</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Photoshop</span>
+                                    <span>Digital graphics, photo editing</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">InDesign</span>
+                                    <span>Print layouts, publications</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Illustrator</span>
+                                    <span>Vector graphics, logos</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">After Effects</span>
+                                    <span>Motion graphics, video</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Acrobat</span>
+                                    <span>PDF creation, forms</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Brand Compliance</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Institutional logo usage guidelines</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Color accessibility compliance (WCAG)</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Typography hierarchy standards</span>
+                                </div>
+                                <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Multi-format template consistency</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                    <span>Department-specific customization</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Deliverables</h3>
+                            <div style="background: var(--gray-100); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>Templates:</strong> 68 Adobe Creative Suite templates</div>
+                                <div style="margin-bottom: 1rem;"><strong>Guidelines:</strong> 50-page brand manual</div>
+                                <div style="margin-bottom: 1rem;"><strong>Assets:</strong> Complete logo and icon library</div>
+                                <div style="margin-bottom: 1rem;"><strong>Training:</strong> Adobe Suite workflow documentation</div>
+                                <div><strong>Support:</strong> Ongoing template maintenance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Platform -->
+    <div id="analytics-platform" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">Performance Analytics Dashboard</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">PERFORMANCE ANALYTICS</h1>
+                    <p class="project-subtitle-main">Advanced Google Analytics 4 dashboard with automated reporting and stakeholder insights</p>
+                </div>
+            </div>
+
+            <div style="background: var(--gray-100); padding: 6rem 0;">
+                <div class="container">
+                    <div style="max-width: 1400px; margin: 0 auto; background: var(--white); border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg);">
+                        <div style="background: var(--black); color: var(--white); padding: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Digital Performance Dashboard</h2>
+                                <p style="opacity: 0.8;">Google Analytics 4 • Multi-platform tracking • Automated insights</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="action-btn">Generate Report</button>
+                                <button class="action-btn secondary">Export Data</button>
+                            </div>
+                        </div>
+
+                        <div style="padding: 3rem;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                                <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 2rem; text-align: center;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: #22c55e; margin-bottom: 0.5rem;">156K</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.1em;">Total Page Views</div>
+                                </div>
+                                <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 2rem; text-align: center;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--black); margin-bottom: 0.5rem;">3.2%</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.1em;">Bounce Rate</div>
+                                </div>
+                                <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 2rem; text-align: center;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: #f59e0b; margin-bottom: 0.5rem;">4:32</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.1em;">Avg Session Duration</div>
+                                </div>
+                                <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 2rem; text-align: center;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--black); margin-bottom: 0.5rem;">89%</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.1em;">Goal Completion</div>
+                                </div>
+                            </div>
+
+                            <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden; margin-bottom: 2rem;">
+                                <div style="background: var(--gray-100); padding: 1rem; font-weight: 600;">Real-time Performance Tracking</div>
+                                <div style="padding: 1.5rem;">
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1rem; font-weight: 600;">
+                                        <div>Page</div>
+                                        <div>Users</div>
+                                        <div>Engagement</div>
+                                        <div>Status</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                        <div>COEIT Homepage</div>
+                                        <div>2,341</div>
+                                        <div>94%</div>
+                                        <div><span style="background: #e8f5e8; color: #22c55e; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Excellent</span></div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                        <div>Computer Science Programs</div>
+                                        <div>1,856</div>
+                                        <div>87%</div>
+                                        <div><span style="background: #e8f5e8; color: #22c55e; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Good</span></div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; align-items: center; padding: 1rem;">
+                                        <div>Admissions Information</div>
+                                        <div>1,234</div>
+                                        <div>78%</div>
+                                        <div><span style="background: #fff3e0; color: #f59e0b; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Fair</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">Analytics Intelligence</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Advanced Google Analytics 4 implementation providing comprehensive insights into digital performance across all institutional platforms with automated reporting and actionable recommendations.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Advanced Features</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>Real-time traffic and engagement monitoring</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎯</span>
+                                    <span>Custom conversion tracking and goal optimization</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📈</span>
+                                    <span>Predictive analytics and trend forecasting</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📧</span>
+                                    <span>Automated weekly and monthly reporting</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🔍</span>
+                                    <span>User journey mapping and behavior analysis</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">⚡</span>
+                                    <span>Performance optimization recommendations</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Google Analytics 4 Setup</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Platform</span>
+                                    <span>Google Analytics 4</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Tracking</span>
+                                    <span>Enhanced eCommerce, Events</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Integration</span>
+                                    <span>GTM, Data Studio, BigQuery</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Reporting</span>
+                                    <span>Automated & Custom</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Compliance</span>
+                                    <span>GDPR, CCPA Ready</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Performance Metrics</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>Page Load Speed:</strong> <95th percentile</div>
+                                <div style="margin-bottom: 1rem;"><strong>Data Accuracy:</strong> 99.2% validation rate</div>
+                                <div style="margin-bottom: 1rem;"><strong>Report Automation:</strong> 100% uptime</div>
+                                <div style="margin-bottom: 1rem;"><strong>Stakeholder Adoption:</strong> 94% active usage</div>
+                                <div><strong>ROI Improvement:</strong> 34% optimization gains</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Communication Hub -->
+    <div id="communication-hub" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">Multi-Stakeholder Communication Hub</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">COMMUNICATION HUB</h1>
+                    <p class="project-subtitle-main">Centralized platform for managing multi-department collaboration and content approval workflows</p>
+                </div>
+            </div>
+
+            <div style="background: var(--gray-100); padding: 6rem 0;">
+                <div class="container">
+                    <div style="max-width: 1400px; margin: 0 auto; background: var(--white); border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg);">
+                        <div style="background: var(--black); color: var(--white); padding: 2rem;">
+                            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Stakeholder Communication Dashboard</h2>
+                            <p style="opacity: 0.8;">Project management • Workflow automation • Team collaboration</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 300px 1fr; min-height: 500px;">
+                            <div style="background: var(--gray-100); padding: 2rem; border-right: 1px solid var(--gray-300);">
+                                <h3 style="font-weight: 600; margin-bottom: 1rem;">Active Projects</h3>
+                                <div>
+                                    <div style="background: var(--white); padding: 1rem; border: 1px solid var(--gray-300); margin-bottom: 1rem;">
+                                        <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Website Redesign</div>
+                                        <div style="font-size: 0.8rem; color: var(--gray-600);">4 departments • 12 stakeholders</div>
+                                        <div style="margin-top: 0.5rem;"><span style="background: #22c55e; color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">In Progress</span></div>
+                                    </div>
+                                    <div style="background: var(--white); padding: 1rem; border: 1px solid var(--gray-300); margin-bottom: 1rem;">
+                                        <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Social Media Campaign</div>
+                                        <div style="font-size: 0.8rem; color: var(--gray-600);">2 departments • 6 stakeholders</div>
+                                        <div style="margin-top: 0.5rem;"><span style="background: #f59e0b; color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">Review</span></div>
+                                    </div>
+                                    <div style="background: var(--white); padding: 1rem; border: 1px solid var(--gray-300);">
+                                        <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Event Materials</div>
+                                        <div style="font-size: 0.8rem; color: var(--gray-600);">3 departments • 8 stakeholders</div>
+                                        <div style="margin-top: 0.5rem;"><span style="background: var(--gray-500); color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">Planning</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding: 2rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                                    <h3 style="font-weight: 600;">Content Approval Workflow</h3>
+                                    <button style="background: var(--black); color: var(--white); border: none; padding: 0.5rem 1rem; font-size: 0.9rem;">New Request</button>
+                                </div>
+
+                                <div style="background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden;">
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 1rem; background: var(--white); font-weight: 600; border-bottom: 1px solid var(--gray-300);">
+                                        <div>Content Item</div>
+                                        <div>Department</div>
+                                        <div>Status</div>
+                                        <div>Approver</div>
+                                        <div>Due Date</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 1rem; background: var(--white); border-bottom: 1px solid var(--gray-200); align-items: center;">
+                                        <div>Spring 2025 Program Flyer</div>
+                                        <div>CSEE</div>
+                                        <div><span style="background: #22c55e; color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Approved</span></div>
+                                        <div>Dean's Office</div>
+                                        <div>Mar 10</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 1rem; background: var(--white); border-bottom: 1px solid var(--gray-200); align-items: center;">
+                                        <div>Social Media Graphics</div>
+                                        <div>Mech Eng</div>
+                                        <div><span style="background: #f59e0b; color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Pending</span></div>
+                                        <div>Marketing</div>
+                                        <div>Mar 12</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 1rem; background: var(--white); align-items: center;">
+                                        <div>Newsletter Template</div>
+                                        <div>Info Sys</div>
+                                        <div><span style="background: var(--gray-500); color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Draft</span></div>
+                                        <div>Content Team</div>
+                                        <div>Mar 15</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">Collaboration Framework</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Centralized communication platform streamlining collaboration between multiple departments, managing content approval workflows, and maintaining clear stakeholder relationships across all institutional projects.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Workflow Management</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">📋</span>
+                                    <span>Project tracking with multi-department visibility</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">✅</span>
+                                    <span>Automated approval workflows and notifications</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">👥</span>
+                                    <span>Stakeholder role management and permissions</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>Progress tracking and deadline management</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">💬</span>
+                                    <span>Real-time messaging and feedback systems</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📁</span>
+                                    <span>Centralized file sharing and version control</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Platform Integration</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Project Management</span>
+                                    <span>Custom workflow engine</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Communication</span>
+                                    <span>Email, Slack integration</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">File Management</span>
+                                    <span>Google Drive, OneDrive sync</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Approvals</span>
+                                    <span>Multi-level authorization</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Reporting</span>
+                                    <span>Real-time dashboards</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Efficiency Gains</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>Project Completion:</strong> 40% faster</div>
+                                <div style="margin-bottom: 1rem;"><strong>Communication Clarity:</strong> 85% improvement</div>
+                                <div style="margin-bottom: 1rem;"><strong>Approval Time:</strong> 60% reduction</div>
+                                <div style="margin-bottom: 1rem;"><strong>Stakeholder Satisfaction:</strong> 92% positive</div>
+                                <div><strong>Process Efficiency:</strong> 55% optimization</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Strategy Platform -->
+    <div id="content-strategy" class="page">
+        <div class="project-nav">
+            <div class="project-nav-content">
+                <button class="back-btn" onclick="showPage('portfolio')">← BACK TO PORTFOLIO</button>
+                <div style="color: var(--white); font-weight: 600;">UX/UI Content Management System</div>
+            </div>
+        </div>
+
+        <div class="project-page">
+            <div class="project-header">
+                <div class="container">
+                    <h1 class="project-title-main">CONTENT STRATEGY SYSTEM</h1>
+                    <p class="project-subtitle-main">Strategic UX/UI content planning platform with multi-website management and brand integration</p>
+                </div>
+            </div>
+
+            <div style="background: var(--gray-100); padding: 6rem 0;">
+                <div class="container">
+                    <div style="max-width: 1400px; margin: 0 auto; background: var(--white); border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg);">
+                        <div style="background: var(--black); color: var(--white); padding: 2rem;">
+                            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Content Strategy Dashboard</h2>
+                            <p style="opacity: 0.8;">UX/UI optimization • Content planning • Website management • Brand integration</p>
+                        </div>
+
+                        <div style="padding: 3rem;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                                <div>
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Website Performance Overview</h3>
+                                    <div style="background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden;">
+                                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 1rem; background: var(--white); font-weight: 600; border-bottom: 1px solid var(--gray-300);">
+                                            <div>Website</div>
+                                            <div>UX Score</div>
+                                            <div>Status</div>
+                                        </div>
+                                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 1rem; background: var(--white); border-bottom: 1px solid var(--gray-200); align-items: center;">
+                                            <div>COEIT Main Site</div>
+                                            <div>94/100</div>
+                                            <div><span style="background: #22c55e; color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Optimized</span></div>
+                                        </div>
+                                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 1rem; background: var(--white); border-bottom: 1px solid var(--gray-200); align-items: center;">
+                                            <div>CS Department</div>
+                                            <div>87/100</div>
+                                            <div><span style="background: #f59e0b; color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Improving</span></div>
+                                        </div>
+                                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 1rem; background: var(--white); align-items: center;">
+                                            <div>Admissions Portal</div>
+                                            <div>91/100</div>
+                                            <div><span style="background: #22c55e; color: white; padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 2px;">Optimized</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Content Recommendations</h3>
+                                    <div>
+                                        <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 1rem; margin-bottom: 1rem;">
+                                            <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Improve Navigation UX</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 0.5rem;">Simplify menu structure for better user flow</div>
+                                            <div><span style="background: #ef4444; color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">High Priority</span></div>
+                                        </div>
+                                        <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 1rem; margin-bottom: 1rem;">
+                                            <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Update Program Pages</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 0.5rem;">Refresh content with current curriculum info</div>
+                                            <div><span style="background: #f59e0b; color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">Medium</span></div>
+                                        </div>
+                                        <div style="background: var(--white); border: 1px solid var(--gray-300); padding: 1rem;">
+                                            <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Enhance Search Function</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 0.5rem;">Implement smart search with filters</div>
+                                            <div><span style="background: #22c55e; color: white; padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 2px;">Low Priority</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden;">
+                                <div style="background: var(--gray-100); padding: 1rem; font-weight: 600;">Brand Compliance Checklist</div>
+                                <div style="padding: 1.5rem;">
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                                        <div>
+                                            <h4 style="font-weight: 600; margin-bottom: 1rem;">Visual Identity</h4>
+                                            <div style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                                <span style="font-size: 0.9rem;">Logo usage consistency</span>
+                                            </div>
+                                            <div style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                                <span style="font-size: 0.9rem;">Color palette adherence</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #f59e0b; font-weight: bold;">!</span>
+                                                <span style="font-size: 0.9rem;">Typography standardization</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h4 style="font-weight: 600; margin-bottom: 1rem;">Content Standards</h4>
+                                            <div style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                                <span style="font-size: 0.9rem;">Voice and tone consistency</span>
+                                            </div>
+                                            <div style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                                <span style="font-size: 0.9rem;">Message alignment</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <span style="color: #22c55e; font-weight: bold;">✓</span>
+                                                <span style="font-size: 0.9rem;">Style guide compliance</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="container">
+                    <div class="details-grid">
+                        <div>
+                            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">Strategic Content Planning</h2>
+                            <p style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 3rem; color: var(--gray-600);">
+                                Comprehensive content strategy platform integrating UX/UI best practices with institutional brand guidelines for optimized multi-website management and enhanced user experience across all digital touchpoints.
+                            </p>
+
+                            <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Strategic Components</h3>
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎯</span>
+                                    <span>UX/UI optimization with data-driven recommendations</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📝</span>
+                                    <span>Content audit and performance analysis</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🎨</span>
+                                    <span>Brand guideline integration and compliance monitoring</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">🌐</span>
+                                    <span>Multi-website management and coordination</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <span>User journey mapping and conversion optimization</span>
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-icon">⚙️</span>
+                                    <span>Automated content recommendations and alerts</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">Implementation Framework</h3>
+                            <div class="tech-specs">
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Content Strategy</span>
+                                    <span>User-centered design approach</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">UX/UI Testing</span>
+                                    <span>A/B testing, heat mapping</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Brand Integration</span>
+                                    <span>Automated compliance checking</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Performance</span>
+                                    <span>Real-time optimization</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span style="font-weight: 600;">Accessibility</span>
+                                    <span>WCAG 2.1 compliance</span>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 2rem;">Content Optimization Results</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-300);">
+                                <div style="margin-bottom: 1rem;"><strong>User Engagement:</strong> 67% increase</div>
+                                <div style="margin-bottom: 1rem;"><strong>Page Load Speed:</strong> 45% improvement</div>
+                                <div style="margin-bottom: 1rem;"><strong>Brand Compliance:</strong> 96% consistency</div>
+                                <div style="margin-bottom: 1rem;"><strong>Content Quality:</strong> 89% score</div>
+                                <div><strong>Conversion Rate:</strong> 52% optimization</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+                        // Optimized Cursor System
+        const cursor = document.querySelector('.cursor');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const cursorText = document.querySelector('.cursor-text');
+
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+        let isHovering = false;
+
+        // Performance optimizations
+        let ticking = false;
+        let outlineTicking = false;
+
+        // Throttled mouse movement
+        function updateCursor() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+                    cursorText.style.transform = `translate(${mouseX}px, ${mouseY - 60}px)`;
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        // Smooth outline with reduced calculation frequency
+        function animateOutline() {
+            if (!outlineTicking) {
+                requestAnimationFrame(() => {
+                    const distX = mouseX - outlineX;
+                    const distY = mouseY - outlineY;
+
+                    outlineX += distX * 0.1;
+                    outlineY += distY * 0.1;
+
+                    cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+                    outlineTicking = false;
+
+                    // Continue animation
+                    requestAnimationFrame(animateOutline);
+                });
+                outlineTicking = true;
+            }
+        }
+
+        // Optimized mouse movement handler
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            updateCursor();
+        }, { passive: true });
+
+        // Start outline animation
+        animateOutline();
+
+        // Simplified click animations
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = `translate(${mouseX}px, ${mouseY}px) scale(0.8)`;
+        }, { passive: true });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = `translate(${mouseX}px, ${mouseY}px) scale(1)`;
+        }, { passive: true });
+
+        // Optimized hover detection with event delegation
+        document.addEventListener('mouseenter', (e) => {
+            const target = e.target;
+            if (target.matches('a, button, .project-card, .action-btn, .back-btn, .nav-tab, .platform-tab, .material-item, .template-card, .metric-item')) {
+                if (!isHovering) {
+                    cursor.classList.add('hover');
+                    cursorOutline.classList.add('hover');
+
+                    const cursorLabel = target.getAttribute('data-cursor');
+                    if (cursorLabel) {
+                        cursorText.textContent = cursorLabel;
+                        cursorText.classList.add('visible');
+                    } else if (target.classList.contains('project-card')) {
+                        cursorText.textContent = 'VIEW PROJECT';
+                        cursorText.classList.add('visible');
+                    } else if (target.tagName === 'BUTTON') {
+                        cursorText.textContent = 'CLICK';
+                        cursorText.classList.add('visible');
+                    }
+                    isHovering = true;
+                }
+            }
+        }, true);
+
+        document.addEventListener('mouseleave', (e) => {
+            const target = e.target;
+            if (target.matches('a, button, .project-card, .action-btn, .back-btn, .nav-tab, .platform-tab, .material-item, .template-card, .metric-item')) {
+                cursor.classList.remove('hover');
+                cursorOutline.classList.remove('hover');
+                cursorText.classList.remove('visible');
+                isHovering = false;
+            }
+        }, true);
+
+        // Simplified reinitialization
+        function reinitializeCursor() {
+            // No action needed with event delegation
+        }
+
+                // Navigation System
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update navigation
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const targetLink = document.querySelector(`[onclick="showPage('${pageId}')"]`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            // Hide project navigation
+            const projectNav = document.querySelector('.project-nav');
+            if (projectNav) {
+                projectNav.classList.remove('visible');
+            }
+
+            // Reinitialize cursor for new page content
+            reinitializeCursor();
+
+            window.scrollTo(0, 0);
+        }
+
+        function showProject(projectId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show project page
+            const projectPage = document.getElementById(projectId);
+            if (projectPage) {
+                projectPage.classList.add('active');
+
+                // Show project navigation after delay
+                setTimeout(() => {
+                    const projectNav = projectPage.querySelector('.project-nav');
+                    if (projectNav) {
+                        projectNav.classList.add('visible');
+                    }
+                    // Reinitialize cursor for project page content
+                    reinitializeCursor();
+                }, 300);
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // Scroll effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loader').classList.add('hidden');
+            }, 2500);
+        });
+
+        // Tab interactions (for dashboard)
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-btn')) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
